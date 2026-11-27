@@ -24,6 +24,12 @@ int main(void) {
         .speed = 60.0f
     };
 
+    Camera2D camera = {0};
+    camera.target = player.position;
+    camera.offset = (Vector2){160.0f,90.0f};
+    camera.rotation = 0.0f;
+    camera.zoom = 1.0f;
+
     while (!WindowShouldClose()) {
         float scale = fminf(
             (float)GetScreenWidth()/GAME_WIDTH,
@@ -35,12 +41,15 @@ int main(void) {
 
         updatePlayer(&player);
 
+        camera.target = player.position;
         BeginTextureMode(target);
+        BeginMode2D(camera);
+
         ClearBackground(RAYWHITE);
         DrawText("adrift", 50, 50, 20, BLACK);
         drawPlayer(&player);
 
-
+        EndMode2D();
         EndTextureMode();
 
         BeginDrawing();
