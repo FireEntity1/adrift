@@ -1,16 +1,52 @@
 #include "raylib.h"
+#include "math.h"
+
+// cmd to compile is ts:
+// cmake --build build -j
 
 int main(void) {
-    const int screenWidth = 800;
-    const int screenHeight = 450;
+    const int SCREEN_WIDTH = 1280;
+    const int SCREEN_HEIGHT = 720;
 
-    InitWindow(screenWidth, screenHeight, "adrift");
+    const int GAME_WIDTH = 320;
+    const int GAME_HEIGHT = 180;
+
+    SetConfigFlags(FLAG_WINDOW_RESIZABLE);
+    InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "adrift");
+    RenderTexture2D target = LoadRenderTexture(GAME_WIDTH, GAME_HEIGHT);
+    SetWindowMinSize(GAME_WIDTH,GAME_HEIGHT);
+    SetTextureFilter(target.texture, TEXTURE_FILTER_POINT);
     SetTargetFPS(60);
 
     while (!WindowShouldClose()) {
-        BeginDrawing();
+        float scale = fminf(
+            (float)GetScreenWidth()/GAME_WIDTH,
+            (float)GetScreenHeight()/GAME_HEIGHT
+        );
+
+        float x_offset = (GetScreenWidth() - GAME_WIDTH*scale)/2;
+        float y_offset = (GetScreenHeight() - GAME_HEIGHT*scale)/2;
+
+        BeginTextureMode(target);
         ClearBackground(RAYWHITE);
-        DrawText("adrift", 190, 200, 20, BLACK);
+        DrawText("adrift", 50, 50, 20, BLACK);
+        EndTextureMode();
+
+        BeginDrawing();
+        ClearBackground(BLACK);
+        DrawTexturePro(
+            target.texture,
+            (Rectangle){0,0,GAME_WIDTH,-GAME_HEIGHT},
+            (Rectangle){
+                x_offset,
+                y_offset,
+                GAME_WIDTH * scale,
+                GAME_HEIGHT * scale
+            },
+            (Vector2){0,0},
+            0,
+            WHITE
+        );
         EndDrawing();
     }
 
