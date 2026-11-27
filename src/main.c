@@ -5,6 +5,13 @@
 // cmd to compile is ts:
 // cmake --build build -j
 
+Vector2 smooth_camera(Vector2 player_pos, Vector2 camera_pos, float speed, float dt) {
+    float weight = 1.0f - expf(-speed*dt);
+    float x = camera_pos.x + (player_pos.x - camera_pos.x)*weight;
+    float y = camera_pos.y + (player_pos.y - camera_pos.y)*weight;
+    return (Vector2){x,y};
+}
+
 int main(void) {
     const int SCREEN_WIDTH = 1280;
     const int SCREEN_HEIGHT = 720;
@@ -41,7 +48,7 @@ int main(void) {
 
         updatePlayer(&player);
 
-        camera.target = player.position;
+        camera.target = smooth_camera(player.position,camera.target, 5.0f, GetFrameTime());
         BeginTextureMode(target);
         BeginMode2D(camera);
 
