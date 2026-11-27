@@ -9,8 +9,6 @@ void updatePlayer(Player *player) {
     if (IsKeyDown(KEY_S)) direction.y += 1;
     if (IsKeyDown(KEY_D)) direction.x += 1;
 
-    direction = Vector2Normalize(direction);
-
     (*player).position = Vector2Add(
         (*player).position,
         Vector2Scale(direction, (*player).speed*GetFrameTime()));

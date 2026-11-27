@@ -49,6 +49,7 @@ int main(void) {
         updatePlayer(&player);
 
         camera.target = smooth_camera(player.position,camera.target, 5.0f, GetFrameTime());
+
         BeginTextureMode(target);
         BeginMode2D(camera);
 
