@@ -1,5 +1,6 @@
 #include "raylib.h"
 #include "math.h"
+#include "player.h"
 
 // cmd to compile is ts:
 // cmake --build build -j
@@ -18,6 +19,11 @@ int main(void) {
     SetTextureFilter(target.texture, TEXTURE_FILTER_POINT);
     SetTargetFPS(60);
 
+    Player player = {
+        .position = {160,90},
+        .speed = 60.0f
+    };
+
     while (!WindowShouldClose()) {
         float scale = fminf(
             (float)GetScreenWidth()/GAME_WIDTH,
@@ -27,9 +33,14 @@ int main(void) {
         float x_offset = (GetScreenWidth() - GAME_WIDTH*scale)/2;
         float y_offset = (GetScreenHeight() - GAME_HEIGHT*scale)/2;
 
+        updatePlayer(&player);
+
         BeginTextureMode(target);
         ClearBackground(RAYWHITE);
         DrawText("adrift", 50, 50, 20, BLACK);
+        drawPlayer(&player);
+
+
         EndTextureMode();
 
         BeginDrawing();
