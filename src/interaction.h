@@ -3,7 +3,9 @@
 
 #include "stdbool.h"
 #include "raylib.h"
+#include "stdbool.h"
 
 Vector2 get_grid_mouse_position(float scale, float offset_x, float offset_y, Camera2D camera);
+bool validate_distance(Vector2 player_pos, Vector2 mouse_tile);
 
 #endif

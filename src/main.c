@@ -83,13 +83,15 @@ int main(void) {
             }
         }
 
-        DrawRectangleLines(
-                    get_grid_mouse_position(scale,x_offset,y_offset,camera).x*TILE_SIZE,
-                    get_grid_mouse_position(scale,x_offset,y_offset,camera).y*TILE_SIZE,
-                    TILE_SIZE,
-                    TILE_SIZE,
-                    BLUE
-                );
+        if (validate_distance(player.position,get_grid_mouse_position(scale,x_offset,y_offset,camera)) == true) {
+            DrawRectangleLines(
+                get_grid_mouse_position(scale,x_offset,y_offset,camera).x*TILE_SIZE,
+                get_grid_mouse_position(scale,x_offset,y_offset,camera).y*TILE_SIZE,
+                TILE_SIZE,
+                TILE_SIZE,
+                BLUE
+            );
+        }
 
         DrawText("adrift", 50, 50, 20, BLACK);
         drawPlayer(&player);
