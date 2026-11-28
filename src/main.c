@@ -71,26 +71,43 @@ int main(void) {
 
         ClearBackground(BLACK);
 
-        
+        if (IsKeyDown(KEY_ONE)) active_tool = BUILD;
+        if (IsKeyDown(KEY_ZERO)) active_tool = NONE;
 
-        if (!check_player_overlap(player.position,get_grid_mouse_position(scale,x_offset,y_offset,camera)) == true) {
-            if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && validate_distance(player.position,get_grid_mouse_position(scale,x_offset,y_offset,camera)) == true) {
-            place_tile(&world,
-                player,
-                get_grid_mouse_position(scale,x_offset,y_offset,camera).x,
-                get_grid_mouse_position(scale,x_offset,y_offset,camera).y,
-                TILE_WALL
-            );
+        Vector2 mouse_pos = get_grid_mouse_position(scale,x_offset,y_offset,camera);
+
+        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+            switch (active_tool) {
+                case 1:
+                    if (!check_player_overlap(player.position,mouse_pos) == true && validate_distance(player.position,mouse_pos) == true) {
+                        place_tile(
+                            &world,
+                            player,
+                            mouse_pos.x,
+                            mouse_pos.y,
+                            TILE_WALL
+                        );
+                    }
+                    break;
+
+                case 0:
+                    break;
+            }
+        }
+
+        if (!check_player_overlap(player.position,mouse_pos) == true) {
+            if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && validate_distance(player.position,mouse_pos) == true) {
+            
         };
         };
 
         
 
-        if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) && validate_distance(player.position,get_grid_mouse_position(scale,x_offset,y_offset,camera)) == true) {
+        if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) && validate_distance(player.position,mouse_pos) == true) {
             remove_tile(&world,
                 player,
-                get_grid_mouse_position(scale,x_offset,y_offset,camera).x,
-                get_grid_mouse_position(scale,x_offset,y_offset,camera).y
+                mouse_pos.x,
+                mouse_pos.y
             );
         };
 
@@ -107,18 +124,22 @@ int main(void) {
             }
         }
 
-        if (validate_distance(player.position,get_grid_mouse_position(scale,x_offset,y_offset,camera)) == true) {
-            DrawRectangleLines(
-                get_grid_mouse_position(scale,x_offset,y_offset,camera).x*TILE_SIZE,
-                get_grid_mouse_position(scale,x_offset,y_offset,camera).y*TILE_SIZE,
-                TILE_SIZE,
-                TILE_SIZE,
-                BLUE
-            );
+        if (active_tool == 1) {
+            if (validate_distance(player.position,get_grid_mouse_position(scale,x_offset,y_offset,camera)) == true) {
+                DrawRectangleLines(
+                    get_grid_mouse_position(scale,x_offset,y_offset,camera).x*TILE_SIZE,
+                    get_grid_mouse_position(scale,x_offset,y_offset,camera).y*TILE_SIZE,
+                    TILE_SIZE,
+                    TILE_SIZE,
+                    BLUE
+                );
+            }
         }
-
+        
         DrawText("adrift", 50, 50, 20, BLACK);
         drawPlayer(&player);
+
+
 
         EndMode2D();
         EndTextureMode();

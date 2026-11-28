@@ -12,6 +12,14 @@ typedef struct {
     int health;
 } Player;
 
+typedef enum Tools {
+    NONE,
+    BUILD,
+    ATTACK
+} Tools;
+
+extern int active_tool;
+
 void updatePlayer(Player *player, World *world);
 void drawPlayer(Player*player);
 

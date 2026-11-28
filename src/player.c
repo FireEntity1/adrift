@@ -4,6 +4,8 @@
 #include "stdbool.h"
 #include "math.h"
 
+int active_tool = 0;
+
 bool collidesWithWorld(Vector2 position, Vector2 size, const World *world) {
     float epsilon = 0.0001f;
 
