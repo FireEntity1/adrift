@@ -1,6 +1,7 @@
 #include "ui.h"
 
 void update_ui(Tools active_tool) {
+
     const char *ui_tool = "NONE";
         switch (active_tool) {
             case BUILD:

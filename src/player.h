@@ -15,7 +15,8 @@ typedef struct {
 typedef enum Tools {
     NONE,
     BUILD,
-    ATTACK
+    ATTACK,
+    TOOL_COUNT
 } Tools;
 
 extern int active_tool;

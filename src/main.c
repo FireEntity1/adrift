@@ -86,7 +86,7 @@ int main(void) {
                             player,
                             mouse_pos.x,
                             mouse_pos.y,
-                            TILE_WALL
+                            active_tile
                         );
                     }
                     break;
@@ -102,8 +102,6 @@ int main(void) {
         };
         };
 
-        
-
         if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) && validate_distance(player.position,mouse_pos) == true) {
             remove_tile(&world,
                 player,
@@ -111,6 +109,11 @@ int main(void) {
                 mouse_pos.y
             );
         };
+
+        if (IsKeyDown(KEY_DOWN)) {
+            active_tile = (active_tile+1)%TILE_COUNT;
+        }
+
 
         for (int y=0;y<WORLD_SIZE;y++) {
             for (int x=0; x<WORLD_SIZE;x++) {

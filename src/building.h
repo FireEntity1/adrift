@@ -4,6 +4,8 @@
 #include "world.h"
 #include "player.h"
 
+extern Types active_tile;
+
 bool can_place_tile(const World *world, Player player, int tile_x, int tile_y);
 
 bool can_remove_tile(const World *world, Player player, int tile_x, int tile_y);
