@@ -1,6 +1,7 @@
 #include "raylib.h"
 #include "math.h"
 #include "player.h"
+#include "world.h"
 
 // cmd to compile is ts:
 // cmake --build build -j
@@ -37,6 +38,19 @@ int main(void) {
     camera.rotation = 0.0f;
     camera.zoom = 1.0f;
 
+    World world = {
+        .world = {
+            {0,0,0,0,0,0,0,0},
+            {0,0,0,0,0,0,0,0},
+            {0,0,0,0,1,0,0,0},
+            {0,0,0,0,0,0,0,0},
+            {0,0,0,0,0,0,0,0},
+            {0,0,0,0,0,0,0,0},
+            {0,0,2,0,0,2,0,0},
+            {0,0,0,0,0,0,0,0},
+            }
+    };
+
     while (!WindowShouldClose()) {
         float scale = fminf(
             (float)GetScreenWidth()/GAME_WIDTH,
@@ -54,6 +68,22 @@ int main(void) {
         BeginMode2D(camera);
 
         ClearBackground(RAYWHITE);
+
+        for (int y=0;y<WORLD_SIZE;y++) {
+            for (int x=0; x<WORLD_SIZE;x++) {
+                switch (world.world[y][x]) {
+                    case TILE_FLOOR:
+                        DrawRectangle(x*TILE_SIZE,y*TILE_SIZE,TILE_SIZE,TILE_SIZE, GRAY);
+                        break;
+                    case TILE_WALL:
+                        DrawRectangle(x*TILE_SIZE,y*TILE_SIZE,TILE_SIZE,TILE_SIZE, LIGHTGRAY);
+                        break;
+                    case TILE_EMPTY:
+                        break;
+                }
+            }
+        }
+
         DrawText("adrift", 50, 50, 20, BLACK);
         drawPlayer(&player);
 
