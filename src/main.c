@@ -4,6 +4,7 @@
 #include "world.h"
 #include "interaction.h"
 #include "building.h"
+#include "ui.h"
 
 // cmd to compile is ts:
 // cmake --build build -j
@@ -135,13 +136,14 @@ int main(void) {
                 );
             }
         }
-        
+
         DrawText("adrift", 50, 50, 20, BLACK);
         drawPlayer(&player);
 
-
-
         EndMode2D();
+
+        update_ui(active_tool);
+
         EndTextureMode();
 
         BeginDrawing();
