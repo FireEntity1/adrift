@@ -3,6 +3,7 @@
 #include "player.h"
 #include "world.h"
 #include "interaction.h"
+#include "building.h"
 
 // cmd to compile is ts:
 // cmake --build build -j
@@ -69,6 +70,15 @@ int main(void) {
         BeginMode2D(camera);
 
         ClearBackground(BLACK);
+
+        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+            place_tile(&world,
+                player,
+                get_grid_mouse_position(scale,x_offset,y_offset,camera).x,
+                get_grid_mouse_position(scale,x_offset,y_offset,camera).y,
+                TILE_WALL
+            );
+        };
 
         for (int y=0;y<WORLD_SIZE;y++) {
             for (int x=0; x<WORLD_SIZE;x++) {
