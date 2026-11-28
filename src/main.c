@@ -28,7 +28,7 @@ int main(void) {
     SetTargetFPS(60);
 
     Player player = {
-        .position = {160,90},
+        .position = {90,55},
         .speed = 60.0f
     };
 
@@ -42,11 +42,11 @@ int main(void) {
         .world = {
             {0,0,0,0,0,0,0,0},
             {0,0,0,0,0,0,0,0},
-            {0,0,0,0,1,0,0,0},
-            {0,0,0,0,0,0,0,0},
-            {0,0,0,0,0,0,0,0},
-            {0,0,0,0,0,0,0,0},
-            {0,0,2,0,0,2,0,0},
+            {2,2,2,2,2,2,2,2},
+            {2,1,1,1,1,1,1,2},
+            {2,1,1,1,1,1,1,2},
+            {2,1,1,1,1,1,1,2},
+            {2,2,2,2,2,2,2,2},
             {0,0,0,0,0,0,0,0},
             }
     };
@@ -67,20 +67,18 @@ int main(void) {
         BeginTextureMode(target);
         BeginMode2D(camera);
 
-        ClearBackground(RAYWHITE);
+        ClearBackground(BLACK);
 
         for (int y=0;y<WORLD_SIZE;y++) {
             for (int x=0; x<WORLD_SIZE;x++) {
-                switch (world.world[y][x]) {
-                    case TILE_FLOOR:
-                        DrawRectangle(x*TILE_SIZE,y*TILE_SIZE,TILE_SIZE,TILE_SIZE, GRAY);
-                        break;
-                    case TILE_WALL:
-                        DrawRectangle(x*TILE_SIZE,y*TILE_SIZE,TILE_SIZE,TILE_SIZE, LIGHTGRAY);
-                        break;
-                    case TILE_EMPTY:
-                        break;
-                }
+                Types type = world.world[y][x];
+                DrawRectangle(
+                    x*TILE_SIZE,
+                    y*TILE_SIZE,
+                    TILE_SIZE,
+                    TILE_SIZE,
+                    tile_properties[type].colour
+                );
             }
         }
 
