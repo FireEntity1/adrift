@@ -80,6 +80,14 @@ int main(void) {
             );
         };
 
+        if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) && validate_distance(player.position,get_grid_mouse_position(scale,x_offset,y_offset,camera)) == true) {
+            remove_tile(&world,
+                player,
+                get_grid_mouse_position(scale,x_offset,y_offset,camera).x,
+                get_grid_mouse_position(scale,x_offset,y_offset,camera).y
+            );
+        };
+
         for (int y=0;y<WORLD_SIZE;y++) {
             for (int x=0; x<WORLD_SIZE;x++) {
                 Types type = world.world[y][x];

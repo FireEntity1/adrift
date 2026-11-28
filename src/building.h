@@ -10,4 +10,6 @@ bool can_remove_tile(const World *world, Player player, int tile_x, int tile_y);
 
 bool place_tile(World* world, Player player, int tile_x, int tile_y, Types tile_type);
 
+bool remove_tile(World* world, Player player, int tile_x, int tile_y);
+
 #endif
