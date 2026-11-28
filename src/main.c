@@ -60,7 +60,7 @@ int main(void) {
         float x_offset = (GetScreenWidth() - GAME_WIDTH*scale)/2;
         float y_offset = (GetScreenHeight() - GAME_HEIGHT*scale)/2;
 
-        updatePlayer(&player);
+        updatePlayer(&player, &world);
 
         camera.target = smooth_camera(player.position,camera.target, 5.0f, GetFrameTime());
 

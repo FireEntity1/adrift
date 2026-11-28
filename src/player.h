@@ -1,6 +1,7 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 
+#include "world.h"
 #include "raylib.h"
 
 typedef struct {
@@ -9,7 +10,7 @@ typedef struct {
     int health;
 } Player;
 
-void updatePlayer(Player *player);
+void updatePlayer(Player *player, World *world);
 void drawPlayer(Player*player);
 
 #endif
