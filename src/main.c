@@ -71,7 +71,7 @@ int main(void) {
 
         ClearBackground(BLACK);
 
-        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && validate_distance(player.position,get_grid_mouse_position(scale,x_offset,y_offset,camera)) == true) {
             place_tile(&world,
                 player,
                 get_grid_mouse_position(scale,x_offset,y_offset,camera).x,
