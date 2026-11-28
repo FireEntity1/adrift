@@ -3,6 +3,7 @@
 #include "world.h"
 #include "math.h"
 #include "stdbool.h"
+#include "player.h"
 
 Vector2 get_grid_mouse_position(float scale, float offset_x, float offset_y, Camera2D camera) {
     Vector2 pos = GetMousePosition();
@@ -23,8 +24,26 @@ Vector2 get_grid_mouse_position(float scale, float offset_x, float offset_y, Cam
 bool validate_distance(Vector2 player_pos, Vector2 mouse_tile) {
     Vector2 mouse_pos = (Vector2){mouse_tile.x*TILE_SIZE,mouse_tile.y*TILE_SIZE};
     double distance = sqrt(pow((player_pos.x-mouse_pos.x),2)+pow((player_pos.y-mouse_pos.y),2));
-    if (distance <= 50.0) {
+    if (distance <= RANGE) {
         return true;
     }
     return false;
+}
+
+bool check_player_overlap(Vector2 player_pos, Vector2 mouse_tile) {
+
+    Rectangle player = {
+        player_pos.x,
+        player_pos.y,
+        PLAYER_SIZE,
+        PLAYER_SIZE
+    };
+    Rectangle tile = {
+        mouse_tile.x * TILE_SIZE,
+        mouse_tile.y * TILE_SIZE,
+        TILE_SIZE,
+        TILE_SIZE
+    };
+
+    return CheckCollisionRecs(player,tile);
 }

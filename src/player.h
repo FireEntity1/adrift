@@ -4,6 +4,8 @@
 #include "world.h"
 #include "raylib.h"
 
+#define PLAYER_SIZE 8
+
 typedef struct {
     Vector2 position;
     float speed;
