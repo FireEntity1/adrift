@@ -110,7 +110,7 @@ int main(void) {
             );
         };
 
-        if (IsKeyDown(KEY_DOWN)) {
+        if (IsKeyPressed(KEY_DOWN)) {
             active_tile = (active_tile+1)%TILE_COUNT;
         }
 
