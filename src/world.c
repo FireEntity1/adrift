@@ -155,7 +155,7 @@ void update_hull_tile(World *world, int x, int y) {
     bool needs_wall = has_adjacent_tile(world,x,y,TILE_FLOOR,true);
     if (current_tile == TILE_EMPTY && needs_wall == true) {
         set_tile(world, x,y,TILE_WALL);
-    } else if (current_tile = TILE_EMPTY) set_tile(world,x,y,TILE_EMPTY);
+    } else if (current_tile == TILE_WALL && !needs_wall) set_tile(world,x,y,TILE_EMPTY);
 }
 
 void update_hull(World *world, int x, int y) {
