@@ -56,7 +56,10 @@ int main(void) {
 
     World world;
 
-    initWorld(&world);
+    if (!initWorld(&world)) {
+        TraceLog(LOG_ERROR, "world no initialize :c");
+        return 1;
+    }
 
     while (!WindowShouldClose()) {
         float scale = fminf(

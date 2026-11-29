@@ -27,28 +27,21 @@ const TileProperties tile_properties[TILE_COUNT] = {
     }
 };
 
-void init_world(World *world) {
-    (*world).chunk_count = 0;
-    (*world).chunk_capacity = INIT_CHUNKS;
+// void init_world(World *world) {
+//     (*world).chunk_count = 0;
+//     (*world).chunk_capacity = INIT_CHUNKS;
 
-    (*world).chunks = malloc(
-        (*world).chunk_capacity * sizeof(Chunk)
-    );
+//     (*world).chunks = malloc(
+//         (*world).chunk_capacity * sizeof(Chunk)
+//     );
 
-    if ((*world).chunks == NULL) {
-        (*world).chunk_capacity = 0;
-    }
+//     if ((*world).chunks == NULL) {
+//         (*world).chunk_capacity = 0;
+//     }
 
-    return;
-}
-
-// void initWorld(World *world) {
-//     for (int y = 0; y<WORLD_SIZE; y++) {
-//         for (int x = 0; x<WORLD_SIZE; x++) {
-//             (*world).world[y][x] = TILE_EMPTY;
-//         }
-//     };
+//     return;
 // }
+
 
 bool initWorld(World*world) {
     world->chunk_count=0;
@@ -128,6 +121,9 @@ bool set_tile(World *world, int tile_x, int tile_y,Types type) {
         if (type == TILE_EMPTY) return true;
 
         chunk = create_chunk(world, addr.chunk_x,addr.chunk_y);
+
+        if (chunk == NULL) return false;
+
     }
     chunk->tiles[addr.local_y][addr.local_x] = type;
     return true;
