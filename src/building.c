@@ -15,11 +15,33 @@ bool place_tile(World* world, Player player, int tile_x, int tile_y, Types tile_
 
 bool remove_tile(World* world, Player player, int tile_x, int tile_y) {
     Types tile = get_tile(world, tile_x,tile_y);
+    if (!can_remove_tile(world, player, tile_x, tile_y)) {
+        return false;
+    };
     bool setted = set_tile(world,tile_x,tile_y,TILE_EMPTY);
 
-    if (tile == TILE_FLOOR) {
-        update_hull(world,tile_x,tile_y);
+    switch (tile) {
+        case TILE_WALL:
+            set_tile(world,tile_x,tile_y,TILE_FLOOR);
+            update_hull(world,tile_x,tile_y);
+        case TILE_FLOOR:
+            update_hull(world,tile_x,tile_y);
+        default:
+            return setted;
     }
+    return setted;
+}
+
+bool can_remove_tile(const World* world, Player player, int tile_x, int tile_y) {
+    Types tile = get_tile(world, tile_x, tile_y);
+
+    if (tile == TILE_WALL) {
+        if (has_adjacent_tile(world, tile_x, tile_y, TILE_EMPTY, true)) {
+            update_hull(world,tile_x,tile_y);
+            return false;
+        }
+    }
+    return true;
 }
 
 bool can_place_tile(const World *world, Player player, int tile_x, int tile_y, Types type) {
