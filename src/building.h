@@ -8,7 +8,7 @@ extern Types active_tile;
 
 bool can_place_tile(const World *world, Player player, int tile_x, int tile_y, Types type);
 
-bool can_remove_tile(const World *world, Player player, int tile_x, int tile_y);
+bool can_remove_tile(World *world, Player player, int tile_x, int tile_y);
 
 bool place_tile(World* world, Player player, int tile_x, int tile_y, Types tile_type);
 

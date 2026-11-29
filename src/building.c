@@ -13,6 +13,39 @@ bool place_tile(World* world, Player player, int tile_x, int tile_y, Types tile_
     return setted;
 }
 
+bool is_ship_connected(const World *world) {
+    int floors = 0;
+    bool found_start = false;
+
+    Vector2 start_tile = {0,0};
+
+    for (int i = 0; i < world->chunk_count;i++) {
+        for (int y=0;y<CHUNK_SIZE;y++) {
+            for (int x=0;x<CHUNK_SIZE;x++) {
+                int nx = CHUNK_SIZE*world->chunks[i].chunk_x + x;
+                int ny = CHUNK_SIZE*world->chunks[i].chunk_y + y;
+
+                if (get_tile(world,nx,ny) == TILE_FLOOR) {
+                    floors++;
+
+                    if (found_start == false) {
+                        found_start = true;
+                        start_tile = (Vector2){x,y};
+                    }
+
+                }
+            }
+        }
+    }
+    if (floors == 0) {
+        return false;
+    }
+    int connected_floors = flood_fill(world,start_tile.x,start_tile.y);
+    
+    return floors == connected_floors;
+
+}
+
 bool remove_tile(World* world, Player player, int tile_x, int tile_y) {
     Types tile = get_tile(world, tile_x,tile_y);
     if (!can_remove_tile(world, player, tile_x, tile_y)) {
@@ -25,14 +58,19 @@ bool remove_tile(World* world, Player player, int tile_x, int tile_y) {
             set_tile(world,tile_x,tile_y,TILE_FLOOR);
             update_hull(world,tile_x,tile_y);
         case TILE_FLOOR:
+            set_tile(world,tile_x,tile_y,TILE_EMPTY);
+            if (is_ship_connected(world)==false) {
+                set_tile(world,tile_x,tile_y,TILE_FLOOR);
+            }
             update_hull(world,tile_x,tile_y);
+            return true;
         default:
             return setted;
     }
     return setted;
 }
 
-bool can_remove_tile(const World* world, Player player, int tile_x, int tile_y) {
+bool can_remove_tile(World* world, Player player, int tile_x, int tile_y) {
     Types tile = get_tile(world, tile_x, tile_y);
 
     if (tile == TILE_WALL) {
@@ -41,6 +79,7 @@ bool can_remove_tile(const World* world, Player player, int tile_x, int tile_y) 
             return false;
         }
     }
+
     return true;
 }
 
