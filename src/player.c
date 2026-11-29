@@ -26,7 +26,7 @@ bool collidesWithWorld(Vector2 position, Vector2 size, const World *world) {
                 return false;
             }
 
-            if ((*world).world[y][x] == TILE_WALL) {
+            if (tile_properties[get_tile(world,x,y)].has_collision) {
                 return true;
             }
         }

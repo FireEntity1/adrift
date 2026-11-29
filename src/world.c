@@ -50,8 +50,21 @@ void init_world(World *world) {
 //     };
 // }
 
+bool initWorld(World*world) {
+    world->chunk_count=0;
+    world->chunk_capacity=INIT_CHUNKS;
+    world->chunks=malloc(world->chunk_capacity*sizeof(Chunk));
+
+    if (world->chunks == NULL) {
+        world->chunk_capacity = 0;
+        return false;
+    }
+
+    return true;
+}
+
 TileAddress tile_to_chunk(World world, int tile_x, int tile_y) {
-    int chunk_x = (int)loor((double)tile_x / CHUNK_SIZE);
+    int chunk_x = (int)floor((double)tile_x / CHUNK_SIZE);
     int chunk_y = (int)floor((double)tile_y / CHUNK_SIZE);
 
     int local_x = tile_x - chunk_x * CHUNK_SIZE;
@@ -89,7 +102,7 @@ Chunk *create_chunk(World *world, int chunk_x, int chunk_y) {
         Chunk *temp = realloc(world->chunks,new_capacity*sizeof(Chunk));
 
         if (temp == NULL) {
-            return;
+            return NULL;
         }
 
         world->chunk_capacity = new_capacity;
@@ -106,4 +119,28 @@ Chunk *create_chunk(World *world, int chunk_x, int chunk_y) {
     }
     world->chunk_count++;
     return new_chunk;
+}
+
+bool set_tile(World *world, int tile_x, int tile_y,Types type) {
+    TileAddress addr = tile_to_chunk(*world, tile_x, tile_y);
+    Chunk *chunk = find_chunk(world, addr.chunk_x, addr.chunk_y);
+    if (chunk == NULL) {
+        if (type == TILE_EMPTY) return true;
+
+        chunk = create_chunk(world, addr.chunk_x,addr.chunk_y);
+    }
+    chunk->tiles[addr.local_y][addr.local_x] = type;
+    return true;
+}
+
+Types get_tile(const World *world, int tile_x, int tile_y) {
+    TileAddress addr = tile_to_chunk(*world, tile_x,tile_y);
+    
+    for (int i = 0; i < world->chunk_count; i++) {
+        const Chunk *chunk = &world->chunks[i];
+        if (chunk->chunk_x == addr.chunk_x && chunk->chunk_y==addr.chunk_y) {
+            return chunk->tiles[addr.local_y][addr.local_x];
+        }
+    }
+    return TILE_EMPTY;
 }

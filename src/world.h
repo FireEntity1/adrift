@@ -34,8 +34,6 @@ typedef struct TileAddress {
     int local_y;
 } TileAddress;
 
-TileAddress tile_to_chunk(World world, int tile_x, int tile_y);
-
 typedef struct Chunk {
     int chunk_x;
     int chunk_y;
@@ -50,7 +48,13 @@ typedef struct World {
     int chunk_capacity;
 } World;
 
-void initWorld(World*world);
+TileAddress tile_to_chunk(World world, int tile_x, int tile_y);
+bool set_tile(World *world, int tile_x, int tile_y,Types type);
+Chunk *create_chunk(World *world, int chunk_x, int chunk_y);
+Chunk *find_chunk(World *world, int chunk_x, int chunk_y);
+Types get_tile(const World *world, int tile_x, int tile_y);
+
+bool initWorld(World*world);
 
 extern const TileProperties tile_properties[TILE_COUNT];
 
