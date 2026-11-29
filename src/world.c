@@ -169,3 +169,62 @@ void update_hull(World *world, int x, int y) {
         }
     };
 }
+
+bool is_visited(const TileCoord *queue, int tail, int x, int y) {
+    for (int i = 0; i < tail; i++) {
+        if (queue[i].x==x && queue[i].y==y) return true;
+    }
+    return false;
+}
+
+int flood_fill(const World *world, int x, int y) {
+
+    Types starting_tile = get_tile(world,x,y);
+
+    if (starting_tile != TILE_FLOOR) return 0;
+
+    int capacity = 64;
+    int head = 0;
+    int tail = 1;
+
+    TileCoord *queue = malloc(capacity*sizeof(TileCoord));
+
+    if (queue == NULL) return -1;
+
+    queue[0] = (TileCoord){x,y};
+
+    while (head < tail) {
+
+        TileCoord current = queue[head];
+
+        head++;
+
+        for (int i = 0; i < 4; i++) {
+            int nx = current.x + dir_offsets[i].x;
+            int ny = current.y + dir_offsets[i].y;
+            Types neighbour = get_tile(world, nx, ny);
+            if (neighbour != TILE_FLOOR || is_visited(queue,tail,nx,ny)) {
+                continue;
+            }
+
+            if (tail >= capacity) {
+                int new_capacity = capacity*2;
+
+                TileCoord *temp = realloc(queue,new_capacity*sizeof(TileCoord));
+                if (temp == NULL) {
+                    free(queue);
+                    return -1;
+                }
+
+                queue = temp;
+                capacity = new_capacity;
+            }
+
+            queue[tail] = (TileCoord){nx,ny};
+            tail++;
+        }
+    }
+    free(queue);
+    return tail;
+}
+

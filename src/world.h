@@ -77,7 +77,9 @@ extern const TileProperties tile_properties[TILE_COUNT];
 bool generate_starting_vessel(World *world);
 
 void update_hull(World *world, int x, int y);
+
 int flood_fill(const World *world, int x, int y);
-bool is_ship_connected(const World *world);
+
+bool is_ship_connected(const World*world, int _ship); // the ship is for later bc i want to be able to have like multiple ships
 
 #endif

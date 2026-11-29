@@ -5,6 +5,7 @@
 #include "interaction.h"
 #include "building.h"
 #include "ui.h"
+#include "stdio.h"
 
 // cmd to compile is ts:
 // cmake --build build -j
@@ -108,6 +109,10 @@ int main(void) {
 
         if (IsKeyPressed(KEY_DOWN)) {
             active_tile = (active_tile+1)%TILE_COUNT;
+        }
+
+        if (IsKeyPressed(KEY_F)) {
+            printf("Flood Fill: %d\n", flood_fill(&world,mouse_pos.x,mouse_pos.y));
         }
 
         for (int i = 0; i < world.chunk_count;i++) {
