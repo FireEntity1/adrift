@@ -58,4 +58,6 @@ bool initWorld(World*world);
 
 extern const TileProperties tile_properties[TILE_COUNT];
 
+bool generate_starting_vessel(World *world);
+
 #endif

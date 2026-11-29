@@ -140,3 +140,25 @@ Types get_tile(const World *world, int tile_x, int tile_y) {
     }
     return TILE_EMPTY;
 }
+
+bool generate_starting_vessel(World *world) {
+    Types starting_map[8][8] = {
+        {0,0,0,0,0,0,0,0},
+        {0,0,0,0,0,0,0,0},
+        {2,2,2,2,2,2,2,2},
+        {2,1,1,1,1,1,1,2},
+        {2,1,1,1,1,1,1,2},
+        {2,1,1,1,1,1,1,2},
+        {2,2,2,2,2,2,2,2},
+        {0,0,0,0,0,0,0,0}
+    };
+    for (int y = 0; y<8;y++) {
+        for (int x = 0; x < 8 ; x++) {
+            Types tile = starting_map[y][x];
+            if (!tile==TILE_EMPTY) {
+                set_tile(world,x,y,tile);
+            }
+        }
+    }
+    return true;
+}

@@ -60,6 +60,7 @@ int main(void) {
         TraceLog(LOG_ERROR, "world no initialize :c");
         return 1;
     }
+    generate_starting_vessel(&world);
 
     while (!WindowShouldClose()) {
         float scale = fminf(
