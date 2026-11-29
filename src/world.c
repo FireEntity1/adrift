@@ -27,22 +27,6 @@ const TileProperties tile_properties[TILE_COUNT] = {
     }
 };
 
-// void init_world(World *world) {
-//     (*world).chunk_count = 0;
-//     (*world).chunk_capacity = INIT_CHUNKS;
-
-//     (*world).chunks = malloc(
-//         (*world).chunk_capacity * sizeof(Chunk)
-//     );
-
-//     if ((*world).chunks == NULL) {
-//         (*world).chunk_capacity = 0;
-//     }
-
-//     return;
-// }
-
-
 bool initWorld(World*world) {
     world->chunk_count=0;
     world->chunk_capacity=INIT_CHUNKS;
@@ -155,7 +139,7 @@ bool generate_starting_vessel(World *world) {
     for (int y = 0; y<8;y++) {
         for (int x = 0; x < 8 ; x++) {
             Types tile = starting_map[y][x];
-            if (!tile==TILE_EMPTY) {
+            if (tile!=TILE_EMPTY) {
                 set_tile(world,x,y,tile);
             }
         }

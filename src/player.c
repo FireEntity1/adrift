@@ -38,17 +38,6 @@ void updatePlayer(Player *player, World *world) {
     if (IsKeyDown(KEY_S)) direction.y += 1;
     if (IsKeyDown(KEY_D)) direction.x += 1;
 
-    // (*player).position = Vector2Add(
-    //     (*player).position,
-    //     Vector2Scale(direction, (*player).speed*GetFrameTime()));
-
-    // Vector2 proposed_position = Vector2Add(
-    //     (*player).position,
-    //     Vector2Scale(direction, (*player).speed*GetFrameTime()));
-    // if (!collidesWithWorld(proposed_position, (Vector2){16,16}, world)) {
-    //     (*player).position = proposed_position;
-    // }
-
     bool change_x = false;
     
     float proposed_position_x = (*player).position.x + (direction.x*(*player).speed*GetFrameTime());

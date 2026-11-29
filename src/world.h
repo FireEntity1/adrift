@@ -5,7 +5,6 @@
 #include "raylib.h"
 
 #define TILE_SIZE 16
-#define WORLD_SIZE 8
 #define CHUNK_SIZE 16
 
 #define INIT_CHUNKS 4

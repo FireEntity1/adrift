@@ -41,23 +41,9 @@ int main(void) {
     camera.rotation = 0.0f;
     camera.zoom = 1.0f;
 
-    // World world = {
-    //     .world = {
-    //         {0,0,0,0,0,0,0,0},
-    //         {0,0,0,0,0,0,0,0},
-    //         {2,2,2,2,2,2,2,2},
-    //         {2,1,1,1,1,1,1,2},
-    //         {2,1,1,1,1,1,1,2},
-    //         {2,1,1,1,1,1,1,2},
-    //         {2,2,2,2,2,2,2,2},
-    //         {0,0,0,0,0,0,0,0},
-    //         }
-    // };
-
     World world;
 
     if (!initWorld(&world)) {
-        TraceLog(LOG_ERROR, "world no initialize :c");
         return 1;
     }
     generate_starting_vessel(&world);
@@ -122,20 +108,6 @@ int main(void) {
             active_tile = (active_tile+1)%TILE_COUNT;
         }
 
-
-        // for (int y=0;y<WORLD_SIZE;y++) {
-        //     for (int x=0; x<WORLD_SIZE;x++) {
-        //         Types type = world.world[y][x];
-        //         DrawRectangle(
-        //             x*TILE_SIZE,
-        //             y*TILE_SIZE,
-        //             TILE_SIZE,
-        //             TILE_SIZE,
-        //             tile_properties[type].colour
-        //         );
-        //     }
-        // }
-
         for (int i = 0; i < world.chunk_count;i++) {
             Chunk chunk = world.chunks[i];
             for (int y = 0; y < CHUNK_SIZE;y++) {
@@ -158,7 +130,6 @@ int main(void) {
                 }
             }
         }
-
 
         if (active_tool == 1) {
             if (validate_distance(player.position,get_grid_mouse_position(scale,x_offset,y_offset,camera)) == true) {
@@ -198,6 +169,5 @@ int main(void) {
         );
         EndDrawing();
     }
-
     return 0;
 }

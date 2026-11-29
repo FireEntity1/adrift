@@ -3,7 +3,6 @@
 
 #include "stdbool.h"
 #include "raylib.h"
-#include "stdbool.h"
 
 #define RANGE 50.0f
 
