@@ -93,18 +93,20 @@ int main(void) {
             }
         }
 
-        if (!check_player_overlap(player.position,mouse_pos) == true) {
-            if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && validate_distance(player.position,mouse_pos) == true) {
-            
-        };
-        };
-
-        if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) && validate_distance(player.position,mouse_pos) == true) {
-            remove_tile(&world,
-                player,
-                mouse_pos.x,
-                mouse_pos.y
-            );
+        if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
+            if (validate_distance(player.position,mouse_pos) == true && check_player_overlap(player.position,mouse_pos) == false) {
+            switch (active_tool) {
+                case BUILD:
+                    remove_tile(&world,
+                    player,
+                        mouse_pos.x,
+                        mouse_pos.y
+                    );
+                    break;
+                default:
+                    break;
+            }
+        }
         };
 
         if (IsKeyPressed(KEY_DOWN)) {

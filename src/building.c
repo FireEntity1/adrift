@@ -1,6 +1,7 @@
 #include "raylib.h"
 #include "building.h"
 #include "world.h"
+#include "interaction.h"
 
 Types active_tile = TILE_FLOOR;
 
