@@ -22,10 +22,6 @@ bool collidesWithWorld(Vector2 position, Vector2 size, const World *world) {
 
     for (int y = start_y; y<=end_y; y++) {
         for (int x = start_x; x<=end_x; x++) {
-            if (x < 0 || x >= WORLD_SIZE || y < 0 || y >= WORLD_SIZE) {
-                return false;
-            }
-
             if (tile_properties[get_tile(world,x,y)].has_collision) {
                 return true;
             }
