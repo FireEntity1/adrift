@@ -74,7 +74,9 @@ int main(void) {
         if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
             switch (active_tool) {
                 case 1:
-                    if (!check_player_overlap(player.position,mouse_pos) == true && validate_distance(player.position,mouse_pos) == true) {
+                    if (!check_player_overlap(player.position,mouse_pos) == true && 
+                    validate_distance(player.position,mouse_pos) == true && 
+                    can_place_tile(&world,player,mouse_pos.x,mouse_pos.y,active_tile) == true) {
                         place_tile(
                             &world,
                             player,
