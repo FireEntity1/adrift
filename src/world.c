@@ -1,4 +1,5 @@
 #include "world.h"
+#include "building.h"
 #include "raylib.h"
 #include "math.h"
 #include "stdlib.h"
@@ -145,4 +146,26 @@ bool generate_starting_vessel(World *world) {
         }
     }
     return true;
+}
+
+void update_hull_tile(World *world, int x, int y) {
+    Types current_tile = get_tile(world, x, y);
+    if (current_tile == TILE_FLOOR) return;
+
+    bool needs_wall = has_adjacent_tile(world,x,y,TILE_FLOOR,true);
+    if (current_tile == TILE_EMPTY && needs_wall == true) {
+        set_tile(world, x,y,TILE_WALL);
+    } else if (current_tile = TILE_EMPTY) set_tile(world,x,y,TILE_EMPTY);
+}
+
+void update_hull(World *world, int x, int y) {
+    for (int dy = -1; dy <= 1; dy++) {
+        for (int dx = -1; dx <= 1; dx++) {
+
+            int target_x = x + dx;
+            int target_y = y + dy;
+
+            update_hull_tile(world ,target_x, target_y);
+        }
+    };
 }

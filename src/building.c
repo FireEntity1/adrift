@@ -5,16 +5,28 @@
 Types active_tile = TILE_FLOOR;
 
 bool place_tile(World* world, Player player, int tile_x, int tile_y, Types tile_type) {
-    return set_tile(world, tile_x, tile_y, tile_type);
+    bool setted = set_tile(world, tile_x, tile_y, tile_type);
+
+    if (tile_type == TILE_FLOOR) {
+        update_hull(world,tile_x,tile_y);
+    }
+    return setted;
 }
 
 bool remove_tile(World* world, Player player, int tile_x, int tile_y) {
-    return set_tile(world,tile_x,tile_y,TILE_EMPTY);
+    Types tile = get_tile(world, tile_x,tile_y);
+    bool setted = set_tile(world,tile_x,tile_y,TILE_EMPTY);
+
+    if (tile == TILE_FLOOR) {
+        update_hull(world,tile_x,tile_y);
+    }
 }
 
 bool can_place_tile(const World *world, Player player, int tile_x, int tile_y, Types type) {
     switch (type) {
         case TILE_FLOOR:
+            if (!get_tile(world, tile_x, tile_y) == TILE_EMPTY && !get_tile(world, tile_x, tile_y) == TILE_WALL)
+
             if (!has_adjacent_tile(world,tile_x,tile_y,TILE_FLOOR,false)) {
                 return false;
             }
@@ -28,20 +40,7 @@ bool can_place_tile(const World *world, Player player, int tile_x, int tile_y, T
 }
 
 bool has_adjacent_tile(const World *world, int x, int y, Types required_type, bool diagonals) {
-    Vector2 dir_offsets[8] = {
-        {0,-1},
-        {0,1},
-        {-1,0},
-        {1,0},
-
-        {-1,-1},
-        {1,-1},
-        {-1,1},
-        {1,1}
-    };
-
     int dir_count = diagonals ? 8 : 4;
-
 
     for (int i = 0; i < dir_count; i++) {
         int neighbour_x = x+dir_offsets[i].x;

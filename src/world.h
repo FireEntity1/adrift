@@ -28,7 +28,7 @@ typedef struct TileProperties {
 typedef struct TileAddress {
     int chunk_x;
     int chunk_y;
-
+    
     int local_x;
     int local_y;
 } TileAddress;
@@ -36,16 +36,33 @@ typedef struct TileAddress {
 typedef struct Chunk {
     int chunk_x;
     int chunk_y;
-
+    
     Types tiles[CHUNK_SIZE][CHUNK_SIZE];
 } Chunk;
 
 typedef struct World {
     Chunk *chunks;
-
+    
     int chunk_count;
     int chunk_capacity;
 } World;
+
+typedef struct TileCoord {
+    int x;
+    int y;
+} TileCoord;
+
+static const TileCoord dir_offsets[8] = {
+    {0,-1},
+    {0,1},
+    {-1,0},
+    {1,0},
+
+    {-1,-1},
+    {1,-1},
+    {-1,1},
+    {1,1}
+};
 
 TileAddress tile_to_chunk(World world, int tile_x, int tile_y);
 bool set_tile(World *world, int tile_x, int tile_y,Types type);
@@ -58,5 +75,9 @@ bool initWorld(World*world);
 extern const TileProperties tile_properties[TILE_COUNT];
 
 bool generate_starting_vessel(World *world);
+
+void update_hull(World *world, int x, int y);
+int flood_fill(const World *world, int x, int y);
+bool is_ship_connected(const World *world);
 
 #endif
