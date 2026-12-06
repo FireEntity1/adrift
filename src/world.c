@@ -11,6 +11,7 @@ const TileProperties tile_properties[TILE_COUNT] = {
         .interactible = false,
         .destructible = false,
         .colour = BLACK,
+        .max_health = 0
     },
     [TILE_WALL] = {
         .name = "empty",
@@ -18,6 +19,7 @@ const TileProperties tile_properties[TILE_COUNT] = {
         .interactible = false,
         .destructible = true,
         .colour = GRAY,
+        .max_health = 50
     },
     [TILE_FLOOR] = {
         .name = "empty",
@@ -25,8 +27,16 @@ const TileProperties tile_properties[TILE_COUNT] = {
         .interactible = false,
         .destructible = true,
         .colour = LIGHTGRAY,
+        .max_health = 100
     }
 };
+
+Tile create_tile(Types type) {
+    return (Tile) {
+        .type = type,
+        .health = tile_properties[type].max_health
+    };
+}
 
 bool initWorld(World*world) {
     world->chunk_count=0;
@@ -92,7 +102,7 @@ Chunk *create_chunk(World *world, int chunk_x, int chunk_y) {
 
     for (int y = 0; y < CHUNK_SIZE; y++) {
         for (int x = 0; x < CHUNK_SIZE; x++) {
-            new_chunk->tiles[y][x] = TILE_EMPTY;
+            new_chunk->tiles[y][x] = create_tile(TILE_EMPTY);
         }
     }
     world->chunk_count++;
@@ -110,7 +120,7 @@ bool set_tile(World *world, int tile_x, int tile_y,Types type) {
         if (chunk == NULL) return false;
 
     }
-    chunk->tiles[addr.local_y][addr.local_x] = type;
+    chunk->tiles[addr.local_y][addr.local_x] = create_tile(type);
     return true;
 }
 
@@ -120,10 +130,22 @@ Types get_tile(const World *world, int tile_x, int tile_y) {
     for (int i = 0; i < world->chunk_count; i++) {
         const Chunk *chunk = &world->chunks[i];
         if (chunk->chunk_x == addr.chunk_x && chunk->chunk_y==addr.chunk_y) {
-            return chunk->tiles[addr.local_y][addr.local_x];
+            return chunk->tiles[addr.local_y][addr.local_x].type;
         }
     }
     return TILE_EMPTY;
+}
+
+Tile *get_tile_data(const World *world, int x, int y) {
+    TileAddress addr = tile_to_chunk(*world, x,y);
+    
+    for (int i = 0; i < world->chunk_count; i++) {
+        const Chunk *chunk = &world->chunks[i];
+        if (chunk->chunk_x == addr.chunk_x && chunk->chunk_y==addr.chunk_y) {
+            return &chunk->tiles[addr.local_y][addr.local_x];
+        }
+    }
+    return NULL;
 }
 
 bool generate_starting_vessel(World *world) {

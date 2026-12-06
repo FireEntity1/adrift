@@ -1,0 +1,32 @@
+#include "tile.h"
+#include "math.h"
+#include "raylib.h"
+#include "stdlib.h"
+
+bool damage_tile(World *world, int x, int y, float damage) {
+    Tile *tile = get_tile_data(world, x, y);
+    if (tile == NULL || tile->type == TILE_EMPTY) return false;
+
+    if (damage <= 0) return false;
+
+    if (!tile_properties[tile->type].destructible) {
+        return false;
+    }
+
+    tile->health = fmaxf(0.0f, tile->health - damage);
+
+    return true;
+}
+
+bool repair_tile(World *world, int x, int y, float amount) {
+    Tile *tile = get_tile_data(world, x, y);
+    if (tile == NULL || tile->type == TILE_EMPTY) return false;
+
+    if (amount <= 0) return false;
+
+    float max_health = tile_properties[tile->type].max_health;
+
+    tile->health = fminf(max_health, tile->health + amount);
+
+    return true;
+}

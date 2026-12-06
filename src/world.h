@@ -23,6 +23,7 @@ typedef struct TileProperties {
     bool interactible;
     bool destructible;
     Color colour;
+    float max_health;
 } TileProperties;
 
 typedef struct TileAddress {
@@ -33,11 +34,16 @@ typedef struct TileAddress {
     int local_y;
 } TileAddress;
 
+typedef struct Tile {
+    Types type;
+    float health;
+} Tile;
+
 typedef struct Chunk {
     int chunk_x;
     int chunk_y;
     
-    Types tiles[CHUNK_SIZE][CHUNK_SIZE];
+    Tile tiles[CHUNK_SIZE][CHUNK_SIZE];
 } Chunk;
 
 typedef struct World {
@@ -81,5 +87,7 @@ void update_hull(World *world, int x, int y);
 int flood_fill(const World *world, int x, int y);
 
 bool is_ship_connected(const World*world);
+
+Tile *get_tile_data(const World *world, int x, int y);
 
 #endif
