@@ -18,7 +18,7 @@ bool is_ship_connected(const World *world) {
     int floors = 0;
     bool found_start = false;
 
-    Vector2 start_tile = {0,0};
+    TileCoord start_tile = {0,0};
 
     for (int i = 0; i < world->chunk_count;i++) {
         for (int y=0;y<CHUNK_SIZE;y++) {
@@ -31,7 +31,7 @@ bool is_ship_connected(const World *world) {
 
                     if (found_start == false) {
                         found_start = true;
-                        start_tile = (Vector2){x,y};
+                        start_tile = (TileCoord){nx,ny};
                     }
 
                 }
@@ -85,10 +85,14 @@ bool can_remove_tile(World* world, Player player, int tile_x, int tile_y) {
 }
 
 bool can_place_tile(const World *world, Player player, int tile_x, int tile_y, Types type) {
+
+    Types current = get_tile(world, tile_x, tile_y);
+
     switch (type) {
         case TILE_FLOOR:
-            if (!get_tile(world, tile_x, tile_y) == TILE_EMPTY && !get_tile(world, tile_x, tile_y) == TILE_WALL)
-
+            if (current != TILE_EMPTY && current != TILE_WALL) {
+                return false;
+            }
             if (!has_adjacent_tile(world,tile_x,tile_y,TILE_FLOOR,false)) {
                 return false;
             }
