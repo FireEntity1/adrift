@@ -2,16 +2,34 @@
 #include "building.h"
 #include "world.h"
 #include "interaction.h"
+#include "stdlib.h"
 
 Types active_tile = TILE_FLOOR;
 
 bool place_tile(World* world, Player player, int tile_x, int tile_y, Types tile_type) {
-    bool setted = set_tile(world, tile_x, tile_y, tile_type);
+    if (!can_place_tile(world, player, tile_x, tile_y, tile_type)) return false;
+
+    Tile *tile = get_tile_data(world, tile_x, tile_y);
+    Tile original = {0};
+
+    if (tile != NULL) {
+        original = *tile;
+    }
+
+    if (!set_tile(world, tile_x,tile_y,tile_type)) return false;
+
+    if (original.type == TILE_FLOOR && tile_type == TILE_WALL) {
+        if (!is_ship_connected(world)) {
+            Tile *target = get_tile_data(world, tile_x, tile_y);
+            *target = original;
+            return false;
+        }
+    }
 
     if (tile_type == TILE_FLOOR) {
         update_hull(world,tile_x,tile_y);
     }
-    return setted;
+    return true;
 }
 
 bool is_ship_connected(const World *world) {
@@ -74,11 +92,10 @@ bool remove_tile(World* world, Player player, int tile_x, int tile_y) {
 bool can_remove_tile(World* world, Player player, int tile_x, int tile_y) {
     Types tile = get_tile(world, tile_x, tile_y);
 
+    if (tile == TILE_EMPTY) return false;
+
     if (tile == TILE_WALL) {
-        if (has_adjacent_tile(world, tile_x, tile_y, TILE_EMPTY, true)) {
-            update_hull(world,tile_x,tile_y);
-            return false;
-        }
+        return !has_adjacent_tile(world, tile_x, tile_y, TILE_EMPTY, true);
     }
 
     return true;
@@ -93,15 +110,14 @@ bool can_place_tile(const World *world, Player player, int tile_x, int tile_y, T
             if (current != TILE_EMPTY && current != TILE_WALL) {
                 return false;
             }
-            if (!has_adjacent_tile(world,tile_x,tile_y,TILE_FLOOR,false)) {
-                return false;
-            }
+            return has_adjacent_tile(world,tile_x,tile_y,TILE_FLOOR,false);
         case TILE_WALL:
-            if (!has_adjacent_tile(world,tile_x,tile_y,TILE_FLOOR,true)) {
+            if (current != TILE_EMPTY && current != TILE_FLOOR) {
                 return false;
             }
+            return has_adjacent_tile(world,tile_x,tile_y, TILE_FLOOR,true);
         default:
-            return true;
+            return false;
     };
 }
 
