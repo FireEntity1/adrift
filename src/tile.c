@@ -30,3 +30,11 @@ bool repair_tile(World *world, int x, int y, float amount) {
 
     return true;
 }
+
+bool tile_has_collision(const Tile *tile) {
+    if (tile == NULL) return false;
+
+    if (tile->type == TILE_DOOR) return tile->door_state == DOOR_CLOSED;
+
+    return tile_properties[tile->type].has_collision;
+}

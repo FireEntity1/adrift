@@ -28,6 +28,14 @@ const TileProperties tile_properties[TILE_COUNT] = {
         .destructible = true,
         .colour = LIGHTGRAY,
         .max_health = 100
+    },
+    [TILE_DOOR] = {
+        .name = "Door",
+        .has_collision = true,
+        .interactible = true,
+        .destructible = true,
+        .colour = ORANGE,
+        .max_health = 100
     }
 };
 
@@ -121,6 +129,7 @@ bool set_tile(World *world, int tile_x, int tile_y,Types type) {
 
     }
     chunk->tiles[addr.local_y][addr.local_x] = create_tile(type);
+    chunk->tiles[addr.local_y][addr.local_x].door_state = DOOR_CLOSED;
     return true;
 }
 

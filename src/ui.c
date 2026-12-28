@@ -26,6 +26,9 @@ void update_ui(Tools active_tool) {
             case TILE_EMPTY:
                 ui_tile = "empty";
                 break;
+            case TILE_DOOR:
+                ui_tile = "door";
+                break;
             default:
                 ui_tile = "none";
         }

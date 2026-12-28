@@ -14,8 +14,14 @@ typedef enum Types {
     TILE_EMPTY,
     TILE_FLOOR,
     TILE_WALL,
+    TILE_DOOR,
     TILE_COUNT,
 } Types;
+
+typedef enum DoorState {
+    DOOR_CLOSED,
+    DOOR_OPEN
+} DoorState;
 
 typedef struct TileProperties {
     char name[50];
@@ -37,6 +43,7 @@ typedef struct TileAddress {
 typedef struct Tile {
     Types type;
     float health;
+    DoorState door_state;
 } Tile;
 
 typedef struct Chunk {

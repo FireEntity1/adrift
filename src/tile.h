@@ -6,4 +6,6 @@
 bool damage_tile(World *world, int x, int y, float damage);
 bool repair_tile(World *world, int x, int y, float amount);
 
+bool tile_has_collision(const Tile *tile);
+
 #endif

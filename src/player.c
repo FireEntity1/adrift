@@ -3,6 +3,7 @@
 #include "world.h"
 #include "stdbool.h"
 #include "math.h"
+#include "tile.h"
 
 int active_tool = 0;
 
@@ -22,7 +23,7 @@ bool collidesWithWorld(Vector2 position, Vector2 size, const World *world) {
 
     for (int y = start_y; y<=end_y; y++) {
         for (int x = start_x; x<=end_x; x++) {
-            if (tile_properties[get_tile(world,x,y)].has_collision) {
+            if (tile_has_collision(get_tile_data(world, x,y))) {
                 return true;
             }
         }

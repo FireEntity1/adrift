@@ -116,6 +116,13 @@ bool can_place_tile(const World *world, Player player, int tile_x, int tile_y, T
                 return false;
             }
             return has_adjacent_tile(world,tile_x,tile_y, TILE_FLOOR,true);
+        case TILE_DOOR:
+            if (current != TILE_FLOOR) return false;
+            
+            if (get_tile(world, tile_x+1,tile_y) == TILE_WALL && get_tile(world, tile_x-1,tile_y) == TILE_WALL) return true;
+            if (get_tile(world, tile_x,tile_y+1) == TILE_WALL && get_tile(world, tile_x,tile_y-1) == TILE_WALL) return true;
+            return false;
+
         default:
             return false;
     };
