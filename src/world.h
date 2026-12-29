@@ -44,6 +44,7 @@ typedef struct Tile {
     Types type;
     float health;
     DoorState door_state;
+    int region_id;
 } Tile;
 
 typedef struct Chunk {

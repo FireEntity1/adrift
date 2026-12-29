@@ -62,3 +62,16 @@ Color get_tile_colour(const Tile *tile) {
             return tile_properties[tile->type].colour;
     }
 }
+
+bool tile_is_airtight(const Tile *tile) {
+    if (tile == NULL) return false;
+
+    switch (tile->type) {
+        case TILE_WALL:
+            return true;
+        case TILE_DOOR:
+            return tile->door_state == DOOR_CLOSED;
+        default:
+            return false;
+    }
+}
