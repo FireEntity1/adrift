@@ -38,3 +38,11 @@ bool tile_has_collision(const Tile *tile) {
 
     return tile_properties[tile->type].has_collision;
 }
+
+bool toggle_door(World *world, int x, int y) {
+    Tile *tile = get_tile_data(world, x, y);
+    if (tile == NULL || tile->type != TILE_DOOR) return false;
+
+    tile->door_state = tile->door_state == DOOR_CLOSED;
+
+}

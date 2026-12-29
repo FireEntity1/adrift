@@ -6,6 +6,7 @@
 #include "building.h"
 #include "ui.h"
 #include "stdio.h"
+#include "tile.h"
 
 // cmd to compile is ts:
 // cmake --build build -j
@@ -70,7 +71,18 @@ int main(void) {
         if (IsKeyDown(KEY_ONE)) active_tool = BUILD;
         if (IsKeyDown(KEY_ZERO)) active_tool = NONE;
 
+        
         Vector2 mouse_pos = get_grid_mouse_position(scale,x_offset,y_offset,camera);
+        
+        if (IsKeyDown(KEY_E)) {
+            switch (get_tile(&world,mouse_pos.x, mouse_pos.y)) {
+                case TILE_DOOR:
+                    toggle_door(&world,mouse_pos.x, mouse_pos.y);
+                    break;
+                default:
+                    break;
+            }
+        }
 
         if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
             switch (active_tool) {

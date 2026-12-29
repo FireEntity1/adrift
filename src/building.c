@@ -83,6 +83,8 @@ bool remove_tile(World* world, Player player, int tile_x, int tile_y) {
             }
             update_hull(world,tile_x,tile_y);
             return true;
+        case TILE_DOOR:
+            return set_tile(world, tile_x, tile_y, TILE_FLOOR);
         default:
             return setted;
     }
@@ -98,6 +100,10 @@ bool can_remove_tile(World* world, Player player, int tile_x, int tile_y) {
         return !has_adjacent_tile(world, tile_x, tile_y, TILE_EMPTY, true);
     }
 
+    if (tile == TILE_DOOR) {
+        return true;
+    }
+
     return true;
 }
 
@@ -110,6 +116,7 @@ bool can_place_tile(const World *world, Player player, int tile_x, int tile_y, T
             if (current != TILE_EMPTY && current != TILE_WALL) {
                 return false;
             }
+            if (current == TILE_DOOR) return true;
             return has_adjacent_tile(world,tile_x,tile_y,TILE_FLOOR,false);
         case TILE_WALL:
             if (current != TILE_EMPTY && current != TILE_FLOOR) {
