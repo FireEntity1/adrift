@@ -75,13 +75,7 @@ int main(void) {
         Vector2 mouse_pos = get_grid_mouse_position(scale,x_offset,y_offset,camera);
         
         if (IsKeyPressed(KEY_E) && validate_distance(player.position,mouse_pos) == true) {
-            switch (get_tile(&world,mouse_pos.x, mouse_pos.y)) {
-                case TILE_DOOR:
-                    toggle_door(&world,mouse_pos.x, mouse_pos.y,&player);
-                    break;
-                default:
-                    break;
-            }
+            interact_with_tile(&world, &player, mouse_pos.x, mouse_pos.y);
         }
 
         if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {

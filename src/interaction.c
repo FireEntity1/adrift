@@ -3,7 +3,9 @@
 #include "world.h"
 #include "math.h"
 #include "stdbool.h"
+#include "tile.h"
 #include "player.h"
+#include "stdlib.h"
 
 Vector2 get_grid_mouse_position(float scale, float offset_x, float offset_y, Camera2D camera) {
     Vector2 pos = GetMousePosition();
@@ -46,4 +48,19 @@ bool check_player_overlap(Vector2 player_pos, Vector2 mouse_tile) {
     };
 
     return CheckCollisionRecs(player,tile);
+}
+
+bool interact_with_tile(World *world, const Player *player, int x, int y) {
+    Tile *tile = get_tile_data(world,x,y);
+
+    if (tile == NULL) return false;
+
+    if (!tile_properties[tile->type].interactible) return false;
+
+    switch (tile->type) {
+        case TILE_DOOR:
+            return toggle_door(world, x, y, player);
+        default:
+            return false;
+    }
 }
