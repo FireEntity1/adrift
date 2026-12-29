@@ -11,4 +11,6 @@ bool toggle_door(World *world, int x, int y, const Player *player);
 
 bool tile_has_collision(const Tile *tile);
 
+Color get_tile_colour(const Tile *tile);
+
 #endif

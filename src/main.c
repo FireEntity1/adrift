@@ -127,7 +127,7 @@ int main(void) {
             Chunk chunk = world.chunks[i];
             for (int y = 0; y < CHUNK_SIZE;y++) {
                 for (int x = 0; x < CHUNK_SIZE;x++) {
-                    Types tile = chunk.tiles[y][x].type;
+                    Types *tile = &chunk.tiles[y][x].type;
                     if (tile == TILE_EMPTY) continue;
                     int global_x = (chunk.chunk_x*CHUNK_SIZE) + x;
                     int global_y = (chunk.chunk_y*CHUNK_SIZE) + y;
@@ -140,7 +140,7 @@ int main(void) {
                         world_y,
                         TILE_SIZE,
                         TILE_SIZE,
-                        tile_properties[tile].colour
+                        get_tile_colour(tile)
                     );
                 }
             }

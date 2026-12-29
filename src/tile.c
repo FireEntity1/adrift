@@ -53,3 +53,12 @@ bool toggle_door(World *world, int x, int y, const Player *player) {
     tile->door_state = tile->door_state == DOOR_CLOSED;
     return true;
 }
+
+Color get_tile_colour(const Tile *tile) {
+    switch (tile->type) {
+        case TILE_DOOR:
+            return tile->door_state == DOOR_OPEN ? DARKGREEN: ORANGE;
+        default:
+            return tile_properties[tile->type].colour;
+    }
+}
