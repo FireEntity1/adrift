@@ -23,5 +23,7 @@ extern int active_tool;
 
 void updatePlayer(Player *player, World *world);
 void drawPlayer(Player*player);
+bool collidesWithWorld(Vector2 position, Vector2 size, const World *world);
+bool collidesWithTile(Vector2 position, Vector2 size, const World *world, int x, int y);
 
 #endif

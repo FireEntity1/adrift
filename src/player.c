@@ -31,6 +31,19 @@ bool collidesWithWorld(Vector2 position, Vector2 size, const World *world) {
     return false;
 }
 
+bool collidesWithTile(Vector2 position, Vector2 size, const World *world, int x, int y) {
+    float epsilon = 0.0001f;
+
+    float start_x = floorf(position.x/TILE_SIZE);
+    float end_x = floorf((position.x + size.x - epsilon)/TILE_SIZE);
+
+    float start_y = floorf(position.y/TILE_SIZE);
+    float end_y = floorf((position.y + size.y - epsilon)/TILE_SIZE);
+
+    return x >= start_x && x <= end_x &&
+           y >= start_y && y <= end_y;
+}
+
 void updatePlayer(Player *player, World *world) {
     Vector2 direction = {0,0};
 

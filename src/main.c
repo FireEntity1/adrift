@@ -77,7 +77,7 @@ int main(void) {
         if (IsKeyPressed(KEY_E) && validate_distance(player.position,mouse_pos) == true) {
             switch (get_tile(&world,mouse_pos.x, mouse_pos.y)) {
                 case TILE_DOOR:
-                    toggle_door(&world,mouse_pos.x, mouse_pos.y);
+                    toggle_door(&world,mouse_pos.x, mouse_pos.y,&player);
                     break;
                 default:
                     break;

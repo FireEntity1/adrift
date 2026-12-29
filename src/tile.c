@@ -2,6 +2,7 @@
 #include "math.h"
 #include "raylib.h"
 #include "stdlib.h"
+#include "player.h"
 
 bool damage_tile(World *world, int x, int y, float damage) {
     Tile *tile = get_tile_data(world, x, y);
@@ -39,10 +40,16 @@ bool tile_has_collision(const Tile *tile) {
     return tile_properties[tile->type].has_collision;
 }
 
-bool toggle_door(World *world, int x, int y) {
+bool toggle_door(World *world, int x, int y, const Player *player) {
     Tile *tile = get_tile_data(world, x, y);
     if (tile == NULL || tile->type != TILE_DOOR) return false;
 
-    tile->door_state = tile->door_state == DOOR_CLOSED;
+    if (tile->door_state == DOOR_OPEN) {
+        if (collidesWithTile(player->position,(Vector2){PLAYER_SIZE,PLAYER_SIZE},world,x,y)) {
+            return false;
+        }
+    };
 
+    tile->door_state = tile->door_state == DOOR_CLOSED;
+    return true;
 }
