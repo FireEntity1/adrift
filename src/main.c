@@ -68,13 +68,13 @@ int main(void) {
 
         ClearBackground(BLACK);
 
-        if (IsKeyDown(KEY_ONE)) active_tool = BUILD;
-        if (IsKeyDown(KEY_ZERO)) active_tool = NONE;
+        if (IsKeyPressed(KEY_ONE)) active_tool = BUILD;
+        if (IsKeyPressed(KEY_ZERO)) active_tool = NONE;
 
         
         Vector2 mouse_pos = get_grid_mouse_position(scale,x_offset,y_offset,camera);
         
-        if (IsKeyDown(KEY_E)) {
+        if (IsKeyPressed(KEY_E) && validate_distance(player.position,mouse_pos) == true) {
             switch (get_tile(&world,mouse_pos.x, mouse_pos.y)) {
                 case TILE_DOOR:
                     toggle_door(&world,mouse_pos.x, mouse_pos.y);
